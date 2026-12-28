@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B - (B - A) * 0.762</title>
+  <style>
+    html, body {
+      background: #fff;
+      color: #000;
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 360px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+    label, input, button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    label { margin-top: 12px; }
+    input, button { margin-top: 4px; padding: 8px; font-size: 16px; }
+    button { margin-top: 16px; cursor: pointer; }
+    #result { margin-top: 20px; font-size: 20px; }
+    #error { color: #b00020; margin-top: 8px; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>B - (B - A) * 0.762</h1>
+  <form id="form">
+    <label for="a">A</label>
+    <input id="a" type="number" step="any" autofocus>
+    <label for="b">B</label>
+    <input id="b" type="number" step="any">
+    <button type="submit">Calculate</button>
+  </form>
+  <div id="error"></div>
+  <div id="result"></div>
+
+  <script>
+    function formatNumber(n) {
+      return String(Number(n.toPrecision(12)));
+    }
+
+    function calculate(event) {
+      if (event) event.preventDefault();
+
+      const a = document.getElementById("a").value;
+      const b = document.getElementById("b").value;
+      const error = document.getElementById("error");
+      const result = document.getElementById("result");
+
+      if (a === "" || b === "") {
+        error.textContent = "Enter both A and B.";
+        result.textContent = "";
+        return;
+      }
+
+      const A = Number(a);
+      const B = Number(b);
+      const value = B - (B - A) * 0.762;
+
+      error.textContent = "";
+      result.textContent = "Result: " + formatNumber(value);
+    }
+
+    document.getElementById("form").addEventListener("submit", calculate);
+  </script>
+</body>
+</html>
