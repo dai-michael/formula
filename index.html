@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,47 +30,40 @@
 <body>
   <h1>涨停海底捞月</h1>
   <form id="form">
-    <label for="a">收盘</label>
+    <label for="a">开盘</label>
     <input id="a" type="number" step="any" autofocus>
-    <label for="b">开盘</label>
+    <label for="b">收盘</label>
     <input id="b" type="number" step="any">
     <button type="submit">计算</button>
   </form>
   <div id="error"></div>
   <div id="result"></div>
   <div id="result2"></div>
-
   <script>
     function formatNumber(n) {
       return String(Number(n.toPrecision(12)));
     }
-
     function calculate(event) {
       if (event) event.preventDefault();
-
       const a = document.getElementById("a").value;
       const b = document.getElementById("b").value;
       const error = document.getElementById("error");
       const result = document.getElementById("result");
       const result2 = document.getElementById("result2");
-
       if (a === "" || b === "") {
-        error.textContent = "Enter both A and B.";
+        error.textContent = "请输入开盘和收盘。";
         result.textContent = "";
         result2.textContent = "";
         return;
       }
-
       const A = Number(a);
       const B = Number(b);
       const value = B - (B - A) * 0.762;
-      const value2 = value * 0.95
-
+      const value2 = value * 0.95;
       error.textContent = "";
       result.textContent = "捞月价: " + formatNumber(value);
       result2.textContent = "止损价: " + formatNumber(value2);
     }
-
     document.getElementById("form").addEventListener("submit", calculate);
   </script>
 </body>
