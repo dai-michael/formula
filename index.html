@@ -52,10 +52,12 @@
       const b = document.getElementById("b").value;
       const error = document.getElementById("error");
       const result = document.getElementById("result");
+      const result2 = document.getElementById("result2");
 
       if (a === "" || b === "") {
         error.textContent = "Enter both A and B.";
         result.textContent = "";
+        result2.textContent = "";
         return;
       }
 
